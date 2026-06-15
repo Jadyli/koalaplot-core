@@ -1,11 +1,11 @@
 package io.github.koalaplot.core.gestures
 
 import androidx.compose.runtime.Stable
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.PointerEvent
-import androidx.compose.ui.input.pointer.positionChanged
-import androidx.compose.ui.unit.Velocity
-import androidx.compose.ui.util.fastForEach
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.input.pointer.PointerEvent
+import com.tencent.kuikly.compose.ui.input.pointer.positionChanged
+import com.tencent.kuikly.compose.ui.unit.Velocity
+import com.tencent.kuikly.compose.ui.util.fastForEach
 import io.github.koalaplot.core.util.ZoomFactor
 import kotlin.math.abs
 import kotlin.math.sqrt

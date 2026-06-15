@@ -1,10 +1,10 @@
 package io.github.koalaplot.core.gestures.zoom
 
-import androidx.compose.foundation.gestures.calculateCentroid
-import androidx.compose.foundation.gestures.calculateZoom
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.PointerEvent
-import androidx.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.foundation.gestures.calculateCentroid
+import com.tencent.kuikly.compose.foundation.gestures.calculateZoom
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.input.pointer.PointerEvent
+import com.tencent.kuikly.compose.ui.unit.IntSize
 import io.github.koalaplot.core.gestures.GestureConfig
 import io.github.koalaplot.core.util.ZoomFactor
 

@@ -1,8 +1,8 @@
 package io.github.koalaplot.core.xygraph
 
-import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.ui.layout.Placeable
+import com.tencent.kuikly.compose.ui.unit.IntOffset
+import com.tencent.kuikly.compose.ui.unit.IntSize
 import io.github.koalaplot.core.util.Vector
 import io.github.koalaplot.core.util.rotate
 import io.github.koalaplot.core.util.toIntOffset

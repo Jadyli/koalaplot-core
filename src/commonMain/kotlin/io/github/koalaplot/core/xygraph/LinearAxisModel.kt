@@ -1,7 +1,7 @@
 package io.github.koalaplot.core.xygraph
 
 import androidx.compose.runtime.State
-import androidx.compose.ui.unit.Dp
+import com.tencent.kuikly.compose.ui.unit.Dp
 
 internal val TickRatios = listOf(0.1f, 0.2f, 0.5f, 1f, 2f)
 

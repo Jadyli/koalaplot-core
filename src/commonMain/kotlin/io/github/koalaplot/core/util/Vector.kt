@@ -2,8 +2,8 @@
 
 package io.github.koalaplot.core.util
 
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.ui.unit.IntOffset
+import com.tencent.kuikly.compose.ui.unit.IntSize
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt

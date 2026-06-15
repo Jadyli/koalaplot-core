@@ -1,11 +1,11 @@
 package io.github.koalaplot.core.pie
 
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.layout.Measurable
-import androidx.compose.ui.layout.MeasureScope
-import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.unit.Constraints
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.geometry.Size
+import com.tencent.kuikly.compose.ui.layout.Measurable
+import com.tencent.kuikly.compose.ui.layout.MeasureScope
+import com.tencent.kuikly.compose.ui.layout.Placeable
+import com.tencent.kuikly.compose.ui.unit.Constraints
 import io.github.koalaplot.core.util.div
 import io.github.koalaplot.core.util.maximize
 import io.github.koalaplot.core.util.plus

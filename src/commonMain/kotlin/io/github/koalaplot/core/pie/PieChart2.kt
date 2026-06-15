@@ -1,15 +1,15 @@
 package io.github.koalaplot.core.pie
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.shape.CircleShape
+import com.tencent.kuikly.compose.animation.core.Animatable
+import com.tencent.kuikly.compose.animation.core.AnimationVector1D
+import com.tencent.kuikly.compose.animation.core.LinearOutSlowInEasing
+import com.tencent.kuikly.compose.animation.core.animateFloatAsState
+import com.tencent.kuikly.compose.animation.core.tween
+import com.tencent.kuikly.compose.foundation.layout.Box
+import com.tencent.kuikly.compose.foundation.layout.BoxScope
+import com.tencent.kuikly.compose.foundation.layout.PaddingValues
+import com.tencent.kuikly.compose.foundation.layout.fillMaxSize
+import com.tencent.kuikly.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -18,14 +18,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.layout.SubcomposeLayout
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import com.tencent.kuikly.compose.ui.Modifier
+import com.tencent.kuikly.compose.ui.draw.alpha
+import com.tencent.kuikly.compose.ui.draw.clip
+import com.tencent.kuikly.compose.ui.draw.clipToBounds
+import com.tencent.kuikly.compose.ui.layout.SubcomposeLayout
+import com.tencent.kuikly.compose.ui.unit.Constraints
+import com.tencent.kuikly.compose.ui.unit.Dp
+import com.tencent.kuikly.compose.ui.unit.dp
 import io.github.koalaplot.core.animation.StartAnimationUseCase
 import io.github.koalaplot.core.style.KoalaPlotTheme
 import io.github.koalaplot.core.util.AngularValue
@@ -276,12 +276,12 @@ private fun rememberPieChartState(
 }
 
 @OptIn(ExperimentalKoalaPlotApi::class)
-private fun androidx.compose.ui.layout.SubcomposeMeasureScope.subcomposePie(
+private fun com.tencent.kuikly.compose.ui.layout.SubcomposeMeasureScope.subcomposePie(
     pieSliceData: List<PieSliceData>,
     pieItems: List<PieChartItem>,
     holeSize: Float,
-    colors: List<androidx.compose.ui.graphics.Color>,
-): androidx.compose.ui.layout.Measurable = subcompose("pie") {
+    colors: List<com.tencent.kuikly.compose.ui.graphics.Color>,
+): com.tencent.kuikly.compose.ui.layout.Measurable = subcompose("pie") {
     Pie(
         pieSliceData,
         { index ->
@@ -297,10 +297,10 @@ private fun androidx.compose.ui.layout.SubcomposeMeasureScope.subcomposePie(
 }[0]
 
 @OptIn(ExperimentalKoalaPlotApi::class)
-private fun androidx.compose.ui.layout.SubcomposeMeasureScope.subcomposeLabels(
+private fun com.tencent.kuikly.compose.ui.layout.SubcomposeMeasureScope.subcomposeLabels(
     pieItems: List<PieChartItem>,
     labelAlpha: Float,
-): List<androidx.compose.ui.layout.Measurable> = subcompose("labels") {
+): List<com.tencent.kuikly.compose.ui.layout.Measurable> = subcompose("labels") {
     pieItems.forEach { item ->
         Box(modifier = Modifier.alpha(labelAlpha)) {
             item.label()
@@ -309,11 +309,11 @@ private fun androidx.compose.ui.layout.SubcomposeMeasureScope.subcomposeLabels(
 }
 
 @OptIn(ExperimentalKoalaPlotApi::class)
-private fun androidx.compose.ui.layout.SubcomposeMeasureScope.subcomposeHole(
+private fun com.tencent.kuikly.compose.ui.layout.SubcomposeMeasureScope.subcomposeHole(
     pieDiameter: Float,
     holeSize: Float,
     holeContent: @Composable BoxScope.(contentPadding: PaddingValues) -> Unit,
-): androidx.compose.ui.layout.Placeable {
+): com.tencent.kuikly.compose.ui.layout.Placeable {
     val holeDiameter = (pieDiameter * holeSize)
     val holeSafeEdgeLength = circumscribedSquareSize(holeDiameter)
     return subcompose("hole") {
@@ -324,11 +324,11 @@ private fun androidx.compose.ui.layout.SubcomposeMeasureScope.subcomposeHole(
 }
 
 @OptIn(ExperimentalKoalaPlotApi::class)
-private fun androidx.compose.ui.layout.SubcomposeMeasureScope.subcomposeConnectors(
+private fun com.tencent.kuikly.compose.ui.layout.SubcomposeMeasureScope.subcomposeConnectors(
     pieItems: List<PieChartItem>,
     labelAlpha: Float,
-    labelConnectorTranslations: List<Pair<androidx.compose.ui.geometry.Offset, LabelConnectorScope>?>,
-): List<androidx.compose.ui.layout.Placeable> = subcompose("connectors") {
+    labelConnectorTranslations: List<Pair<com.tencent.kuikly.compose.ui.geometry.Offset, LabelConnectorScope>?>,
+): List<com.tencent.kuikly.compose.ui.layout.Placeable> = subcompose("connectors") {
     pieItems.forEachIndexed { index, item ->
         Box(modifier = Modifier.fillMaxSize().alpha(labelAlpha)) {
             labelConnectorTranslations.getOrNull(index)?.let { (_, scope) ->

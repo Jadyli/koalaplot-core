@@ -1,8 +1,8 @@
 package io.github.koalaplot.core.gestures
 
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.PointerInputScope
-import androidx.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.input.pointer.PointerInputScope
+import com.tencent.kuikly.compose.ui.unit.IntSize
 import io.github.koalaplot.core.util.ZoomFactor
 
 /**

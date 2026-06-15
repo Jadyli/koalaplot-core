@@ -1,16 +1,9 @@
 package io.github.koalaplot.core.util
 
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.isShiftPressed
-import androidx.compose.ui.input.pointer.onPointerEvent
-import androidx.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.ui.Modifier
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.unit.IntSize
 import io.github.koalaplot.core.gestures.GestureConfig
-import io.github.koalaplot.core.gestures.applyPanLocks
-import io.github.koalaplot.core.gestures.applyZoomLocks
-import io.github.koalaplot.core.gestures.getMaxZoomDeviation
 
 private const val ScrollDeltaMin = 0.75f
 private const val ScrollDeltaMax = 1.25f
@@ -19,7 +12,6 @@ private const val JsScrollFactor = 100.0f
 /**
  * See the documentation of the expected fun
  */
-@OptIn(ExperimentalComposeUiApi::class)
 @ExperimentalKoalaPlotApi
 @Suppress("LongParameterList") // expected
 internal actual fun Modifier.onGestureInput(
@@ -28,43 +20,7 @@ internal actual fun Modifier.onGestureInput(
     gestureConfig: GestureConfig,
     onZoomChange: (size: IntSize, centroid: Offset, zoom: ZoomFactor) -> Unit,
     onPanChange: (size: IntSize, pan: Offset) -> Boolean,
-): Modifier = this then Modifier
-    .onPointerEvent(PointerEventType.Move) { event ->
-        if (!gestureConfig.panEnabled) return@onPointerEvent
-        val change = event.changes.lastOrNull() ?: return@onPointerEvent
-
-        val rawPan = change.position - change.previousPosition
-        val pan = rawPan.applyPanLocks(gestureConfig.panXEnabled, gestureConfig.panYEnabled)
-
-        if (pan == Offset.Zero) return@onPointerEvent
-        if (onPanChange(size, pan)) change.consume()
-    }.onPointerEvent(PointerEventType.Scroll) { event ->
-        if (!gestureConfig.zoomEnabled) return@onPointerEvent
-        val change = event.changes.lastOrNull() ?: return@onPointerEvent
-
-        val (scrollX, scrollY) = change.scrollDelta
-        val rawZoom = if (!gestureConfig.independentZoomEnabled) {
-            val maxZoomDeviation = getMaxZoomDeviation(
-                normalizeScrollDeltaToZoom(scrollX),
-                normalizeScrollDeltaToZoom(scrollY),
-            )
-            ZoomFactor(maxZoomDeviation, maxZoomDeviation)
-        } else if (event.keyboardModifiers.isShiftPressed) {
-            val maxZoomDeviation = getMaxZoomDeviation(
-                normalizeScrollDeltaToZoom(scrollX),
-                normalizeScrollDeltaToZoom(scrollY),
-            )
-            ZoomFactor(maxZoomDeviation, ZoomFactor.NeutralPoint)
-        } else {
-            ZoomFactor(normalizeScrollDeltaToZoom(scrollX), normalizeScrollDeltaToZoom(scrollY))
-        }
-
-        val zoom = rawZoom.applyZoomLocks(gestureConfig.zoomXEnabled, gestureConfig.zoomYEnabled)
-
-        if (zoom == ZoomFactor.Neutral) return@onPointerEvent
-        onZoomChange(size, change.position, zoom)
-        change.consume()
-    }
+): Modifier = this
 
 /**
  * Returns a normalized scroll value that can be used as a zoom value. In `Desktop`, `JS` and `wasmJS`,

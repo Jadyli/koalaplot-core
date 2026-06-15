@@ -1,9 +1,9 @@
 package io.github.koalaplot.core.animation
 
-import androidx.compose.animation.core.FloatDecayAnimationSpec
-import androidx.compose.animation.core.animateDecay
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.unit.Velocity
+import com.tencent.kuikly.compose.animation.core.FloatDecayAnimationSpec
+import com.tencent.kuikly.compose.animation.core.animateDecay
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.unit.Velocity
 import io.github.koalaplot.core.gestures.getSpeed
 import kotlin.math.absoluteValue
 

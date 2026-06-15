@@ -1,13 +1,13 @@
 package io.github.koalaplot.core.gestures
 
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.PointerEvent
-import androidx.compose.ui.input.pointer.PointerInputScope
-import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.util.fastAny
+import com.tencent.kuikly.compose.foundation.gestures.awaitEachGesture
+import com.tencent.kuikly.compose.foundation.gestures.awaitFirstDown
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.input.pointer.PointerEvent
+import com.tencent.kuikly.compose.ui.input.pointer.PointerInputScope
+import com.tencent.kuikly.compose.ui.input.pointer.util.VelocityTracker
+import com.tencent.kuikly.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.ui.util.fastAny
 import io.github.koalaplot.core.gestures.pan.PanFlingHandler
 import io.github.koalaplot.core.gestures.pan.PanHandler
 import io.github.koalaplot.core.gestures.zoom.ZoomHandler

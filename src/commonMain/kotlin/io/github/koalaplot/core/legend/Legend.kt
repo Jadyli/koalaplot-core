@@ -1,10 +1,10 @@
 package io.github.koalaplot.core.legend
 
-import androidx.compose.foundation.layout.LayoutScopeMarker
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ParentDataModifier
-import androidx.compose.ui.unit.Density
+import com.tencent.kuikly.compose.foundation.layout.LayoutScopeMarker
+import com.tencent.kuikly.compose.ui.Alignment
+import com.tencent.kuikly.compose.ui.Modifier
+import com.tencent.kuikly.compose.ui.layout.ParentDataModifier
+import com.tencent.kuikly.compose.ui.unit.Density
 
 /**
  * Identifies the location at which to place a chart's legend.

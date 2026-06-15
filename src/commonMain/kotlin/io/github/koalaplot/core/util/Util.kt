@@ -1,14 +1,14 @@
 package io.github.koalaplot.core.util
 
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.layout.IntrinsicMeasurable
-import androidx.compose.ui.layout.IntrinsicMeasureScope
-import androidx.compose.ui.layout.LayoutModifier
-import androidx.compose.ui.layout.Measurable
-import androidx.compose.ui.layout.MeasureResult
-import androidx.compose.ui.layout.MeasureScope
-import androidx.compose.ui.unit.Constraints
+import com.tencent.kuikly.compose.ui.Modifier
+import com.tencent.kuikly.compose.ui.draw.rotate
+import com.tencent.kuikly.compose.ui.layout.IntrinsicMeasurable
+import com.tencent.kuikly.compose.ui.layout.IntrinsicMeasureScope
+import com.tencent.kuikly.compose.ui.layout.LayoutModifier
+import com.tencent.kuikly.compose.ui.layout.Measurable
+import com.tencent.kuikly.compose.ui.layout.MeasureResult
+import com.tencent.kuikly.compose.ui.layout.MeasureScope
+import com.tencent.kuikly.compose.ui.unit.Constraints
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.round

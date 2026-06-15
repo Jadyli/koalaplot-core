@@ -1,15 +1,15 @@
 package io.github.koalaplot.core.style
 
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.spring
+import com.tencent.kuikly.compose.animation.core.AnimationSpec
+import com.tencent.kuikly.compose.animation.core.spring
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import com.tencent.kuikly.compose.ui.graphics.Color
+import com.tencent.kuikly.compose.ui.graphics.SolidColor
+import com.tencent.kuikly.compose.ui.unit.Dp
+import com.tencent.kuikly.compose.ui.unit.dp
 import io.github.koalaplot.core.legend.LegendLocation
 import io.github.koalaplot.core.xygraph.TickPosition
 

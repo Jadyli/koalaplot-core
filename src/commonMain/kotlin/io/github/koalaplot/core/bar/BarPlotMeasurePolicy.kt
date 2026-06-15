@@ -1,13 +1,13 @@
 package io.github.koalaplot.core.bar
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
-import androidx.compose.ui.layout.Measurable
-import androidx.compose.ui.layout.MeasureResult
-import androidx.compose.ui.layout.MeasureScope
-import androidx.compose.ui.layout.MultiContentMeasurePolicy
-import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.unit.Constraints
+import com.tencent.kuikly.compose.animation.core.Animatable
+import com.tencent.kuikly.compose.animation.core.AnimationVector1D
+import com.tencent.kuikly.compose.ui.layout.Measurable
+import com.tencent.kuikly.compose.ui.layout.MeasureResult
+import com.tencent.kuikly.compose.ui.layout.MeasureScope
+import com.tencent.kuikly.compose.ui.layout.MultiContentMeasurePolicy
+import com.tencent.kuikly.compose.ui.layout.Placeable
+import com.tencent.kuikly.compose.ui.unit.Constraints
 import io.github.koalaplot.core.util.fixedHeight
 import io.github.koalaplot.core.util.fixedWidth
 import io.github.koalaplot.core.xygraph.AxisModel

@@ -1,8 +1,8 @@
 package io.github.koalaplot.core.gestures.pan
 
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.input.pointer.util.VelocityTracker
+import com.tencent.kuikly.compose.ui.unit.IntSize
 
 /**
  * Interface for handling pan fling gestures

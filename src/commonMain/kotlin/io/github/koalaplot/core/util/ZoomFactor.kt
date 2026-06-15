@@ -2,9 +2,9 @@ package io.github.koalaplot.core.util
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
-import androidx.compose.ui.util.packFloats
-import androidx.compose.ui.util.unpackFloat1
-import androidx.compose.ui.util.unpackFloat2
+import com.tencent.kuikly.compose.ui.util.packFloats
+import com.tencent.kuikly.compose.ui.util.unpackFloat1
+import com.tencent.kuikly.compose.ui.util.unpackFloat2
 import kotlin.jvm.JvmInline
 
 @Stable

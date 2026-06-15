@@ -1,8 +1,8 @@
 package io.github.koalaplot.core.util
 
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.unit.IntSize
+import com.tencent.kuikly.compose.ui.Modifier
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.unit.IntSize
 import io.github.koalaplot.core.gestures.GestureConfig
 
 /**
@@ -24,8 +24,8 @@ import io.github.koalaplot.core.gestures.GestureConfig
  *
  * Ctrl/Cmd are not used in Js/JsWasm because they are reserved for native scaling in browsers
  *
- * @param key1 see [androidx.compose.ui.input.pointer.pointerInput]
- * @param key2 see [androidx.compose.ui.input.pointer.pointerInput]
+ * @param key1 see [com.tencent.kuikly.compose.ui.input.pointer.pointerInput]
+ * @param key2 see [com.tencent.kuikly.compose.ui.input.pointer.pointerInput]
  * @param gestureConfig Configuration for gesture handling. See [GestureConfig]
  * @param onZoomChange Called every time the zoom changes
  * @param onPanChange Called every time the pan changes

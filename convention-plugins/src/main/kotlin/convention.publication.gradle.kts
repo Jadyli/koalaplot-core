@@ -3,7 +3,6 @@ import java.util.Properties
 plugins {
     `maven-publish`
     signing
-    id("io.github.gradle-nexus.publish-plugin")
 }
 
 // Stub secrets to let the project sync and build without the publication values set up
@@ -37,18 +36,18 @@ val javadocJar by tasks.registering(Jar::class) {
 
 fun getExtraString(name: String) = ext[name]?.toString()
 
-tasks.withType<AbstractPublishToMaven>().configureEach {
-    // Fix errors related to declared dependencies between publishing tasks and signing tasks
-    dependsOn.add("signAndroidPublication")
-    dependsOn.add("signJsPublication")
-    dependsOn.add("signDesktopPublication")
-    dependsOn.add("signKotlinMultiplatformPublication")
-    dependsOn.add("signWasmJsPublication")
-    dependsOn.add("signIosArm64Publication")
-    dependsOn.add("signIosSimulatorArm64Publication")
-}
-
 publishing {
+    repositories {
+        maven {
+            name = "aliyun"
+            url = uri("https://packages.aliyun.com/66b7f208953179b1ec5f5db8/maven/2486646-snapshot-3qr5na")
+            credentials {
+                username = "66b7e3a18043c5959c0c01e2"
+                password = "no2udBiPX]2("
+            }
+        }
+    }
+
     publications.withType<MavenPublication> {
         // Stub javadoc.jar artifact
         artifact(javadocJar.get())
@@ -80,18 +79,6 @@ publishing {
                 developerConnection.set("scm:git:ssf://github.com/KoalaPlot/koalaplot-core.git")
                 url.set("https://github.com/KoalaPlot/koalaplot-core")
             }
-        }
-    }
-}
-
-nexusPublishing {
-    repositories {
-        sonatype {
-            nexusUrl.set(uri("https://ossrh-staging-api.central.sonatype.com/service/local/"))
-            snapshotRepositoryUrl.set(uri("https://central.sonatype.com/repository/maven-snapshots/"))
-            stagingProfileId.set(getExtraString("sonatypeStagingProfileId"))
-            username.set(getExtraString("ossrhUsername"))
-            password.set(getExtraString("ossrhPassword"))
         }
     }
 }

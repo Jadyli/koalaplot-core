@@ -1,6 +1,6 @@
 package io.github.koalaplot.core.util
 
-import androidx.compose.ui.graphics.Color
+import com.tencent.kuikly.compose.ui.graphics.Color
 
 /**
  * ColorPaletteGenerator will create [count] colors.

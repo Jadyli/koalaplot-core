@@ -15,10 +15,15 @@ plugins {
 repositories {
     google()
     mavenCentral()
+    maven("https://maven.aliyun.com/repository/public")
+    maven("https://maven.aliyun.com/repository/central")
+    maven("https://maven.aliyun.com/repository/google")
+    maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+    maven("https://mirrors.tencent.com/nexus/repository/gradle-plugins/")
 }
 
 group = "io.github.koalaplot"
-version = "0.12.0-dev1"
+version = "0.12.0-dev1-kuikly-2.0.21-SNAPSHOT"
 
 kotlin {
     explicitApi()
@@ -27,14 +32,11 @@ kotlin {
         namespace = "io.github.koalaplot"
         compileSdk = 36
         minSdk = 24
-
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
-        }
     }
 
     iosArm64()
     iosSimulatorArm64()
+    ohosArm64()
 
     js(IR) {
         browser()
@@ -74,8 +76,6 @@ kotlin {
         named("desktopTest") {
             dependencies {
                 implementation(kotlin("test"))
-                implementation(libs.compose.ui.test.junit4)
-                implementation(compose.desktop.currentOs)
             }
         }
 
@@ -86,6 +86,9 @@ kotlin {
             dependencies { }
             iosArm64Main.dependsOn(this)
             iosSimulatorArm64Main.dependsOn(this)
+        }
+        val ohosArm64Main by getting {
+            dependsOn(commonMain.get())
         }
     }
 

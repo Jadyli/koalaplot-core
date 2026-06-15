@@ -3,9 +3,9 @@
 package io.github.koalaplot.core.util
 
 import androidx.compose.runtime.Stable
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.unit.Constraints
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.graphics.Path
+import com.tencent.kuikly.compose.ui.unit.Constraints
 import kotlin.jvm.JvmInline
 import kotlin.math.PI
 import kotlin.math.acos

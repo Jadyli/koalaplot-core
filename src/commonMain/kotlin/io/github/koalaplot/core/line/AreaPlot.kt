@@ -1,9 +1,9 @@
 package io.github.koalaplot.core.line
 
-import androidx.compose.animation.core.AnimationSpec
+import com.tencent.kuikly.compose.animation.core.AnimationSpec
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Size
+import com.tencent.kuikly.compose.ui.Modifier
+import com.tencent.kuikly.compose.ui.geometry.Size
 import io.github.koalaplot.core.style.AreaStyle
 import io.github.koalaplot.core.style.KoalaPlotTheme
 import io.github.koalaplot.core.style.LineStyle

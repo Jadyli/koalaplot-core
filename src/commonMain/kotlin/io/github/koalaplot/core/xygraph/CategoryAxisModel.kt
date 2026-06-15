@@ -1,6 +1,6 @@
 package io.github.koalaplot.core.xygraph
 
-import androidx.compose.ui.unit.Dp
+import com.tencent.kuikly.compose.ui.unit.Dp
 import kotlin.math.roundToInt
 
 /**

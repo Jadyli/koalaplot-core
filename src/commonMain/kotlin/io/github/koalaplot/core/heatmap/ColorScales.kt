@@ -1,7 +1,7 @@
 package io.github.koalaplot.core.heatmap
 
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
+import com.tencent.kuikly.compose.ui.graphics.Color
+import com.tencent.kuikly.compose.ui.graphics.lerp
 import io.github.koalaplot.core.util.lerp
 import io.github.koalaplot.core.util.normalize
 

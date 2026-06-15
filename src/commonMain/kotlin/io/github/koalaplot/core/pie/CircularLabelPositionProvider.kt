@@ -1,7 +1,7 @@
 package io.github.koalaplot.core.pie
 
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.layout.Placeable
+import com.tencent.kuikly.compose.ui.geometry.Offset
+import com.tencent.kuikly.compose.ui.layout.Placeable
 import io.github.koalaplot.core.util.AngularValue
 import io.github.koalaplot.core.util.PolarCoordinate
 import io.github.koalaplot.core.util.cartesianToPolar

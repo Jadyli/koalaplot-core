@@ -12,6 +12,9 @@ import com.tencent.kuikly.compose.ui.graphics.drawscope.DrawScope
 import com.tencent.kuikly.compose.ui.graphics.drawscope.Fill
 import com.tencent.kuikly.compose.ui.graphics.drawscope.Stroke
 import io.github.koalaplot.core.style.LineStyle
+import io.github.koalaplot.core.util.drawCircleCompat
+import io.github.koalaplot.core.util.drawLineCompat
+import io.github.koalaplot.core.util.drawPathCompat
 import io.github.koalaplot.core.util.lineTo
 import io.github.koalaplot.core.util.moveTo
 import kotlin.math.min
@@ -26,7 +29,7 @@ internal fun <T> PolarGraphScope<T>.Grid(polarGraphProperties: PolarGraphPropert
         if (polarGraphProperties.background != null) {
             val backgroundPath = generateGridBoundaryPath(size, polarGraphProperties.radialGridType)
 
-            drawPath(
+            drawPathCompat(
                 backgroundPath,
                 polarGraphProperties.background.brush,
                 polarGraphProperties.background.alpha,
@@ -79,7 +82,7 @@ private fun <T> DrawScope.drawStraightRadialGridLines(
     radii.forEach { radius ->
         var startAngle = angles.last()
         for (angleIndex in 0..angles.lastIndex) {
-            drawLine(
+            drawLineCompat(
                 start = polarGraphScope.polarToCartesian(PolarPoint(radius, startAngle), size),
                 end = polarGraphScope.polarToCartesian(PolarPoint(radius, angles[angleIndex]), size),
                 brush = style.brush,
@@ -101,12 +104,12 @@ private fun DrawScope.drawCircularRadialGridLines(
     val radii = radialAxisModel.tickValues.map { radialAxisModel.computeOffset(it) }
 
     radii.forEach { radius ->
-        drawCircle(
+        drawCircleCompat(
             brush = style.brush,
             radius = radius * min(size.width, size.height) / 2.0f,
             center = Offset(0f, 0f),
             alpha = style.alpha,
-            style = Stroke(width = style.strokeWidth.toPx(), pathEffect = style.pathEffect),
+            style = Stroke(width = style.strokeWidth.toPx()),
             colorFilter = style.colorFilter,
             blendMode = style.blendMode,
         )
@@ -123,7 +126,7 @@ private fun <T> DrawScope.drawAngularGridLines(
     val angles = polarGraphScope.angularAxisModel.getTickValues()
 
     angles.forEach { angle ->
-        drawLine(
+        drawLineCompat(
             start = Offset(0f, 0f),
             end = polarGraphScope.polarToCartesian(PolarPoint(radius, angle), size),
             brush = style.brush,

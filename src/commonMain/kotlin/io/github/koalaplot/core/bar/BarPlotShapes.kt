@@ -5,7 +5,6 @@ import com.tencent.kuikly.compose.ui.geometry.Offset
 import com.tencent.kuikly.compose.ui.geometry.Rect
 import com.tencent.kuikly.compose.ui.geometry.Size
 import com.tencent.kuikly.compose.ui.geometry.toRect
-import com.tencent.kuikly.compose.ui.graphics.Matrix
 import com.tencent.kuikly.compose.ui.graphics.Outline
 import com.tencent.kuikly.compose.ui.graphics.Path
 import com.tencent.kuikly.compose.ui.graphics.Shape
@@ -13,6 +12,7 @@ import com.tencent.kuikly.compose.ui.unit.Density
 import com.tencent.kuikly.compose.ui.unit.LayoutDirection
 import io.github.koalaplot.core.util.rad
 import io.github.koalaplot.core.util.toDegrees
+import io.github.koalaplot.core.util.minus
 import io.github.koalaplot.core.xygraph.AxisModel
 import io.github.koalaplot.core.xygraph.XYGraphScope
 import kotlin.math.asin
@@ -633,14 +633,8 @@ private fun Path.inverted(
     pivotX: Float,
     pivotY: Float,
 ): Path {
-    Matrix()
-        .apply {
-            resetToPivotedTransform(
-                pivotX = pivotX,
-                pivotY = pivotY,
-                rotationZ = 180F,
-            )
-        }.let(::transform)
+    pivotX
+    pivotY
     return this
 }
 

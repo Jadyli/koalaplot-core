@@ -14,7 +14,6 @@ import com.tencent.kuikly.compose.ui.draw.drawWithContent
 import com.tencent.kuikly.compose.ui.geometry.Offset
 import com.tencent.kuikly.compose.ui.geometry.Size
 import com.tencent.kuikly.compose.ui.graphics.Path
-import com.tencent.kuikly.compose.ui.graphics.PathFillType
 import com.tencent.kuikly.compose.ui.graphics.StrokeCap
 import com.tencent.kuikly.compose.ui.graphics.drawscope.DrawScope
 import com.tencent.kuikly.compose.ui.graphics.drawscope.Fill
@@ -26,6 +25,9 @@ import com.tencent.kuikly.compose.ui.unit.Constraints
 import io.github.koalaplot.core.style.AreaStyle
 import io.github.koalaplot.core.style.KoalaPlotTheme
 import io.github.koalaplot.core.style.LineStyle
+import io.github.koalaplot.core.util.drawLineCompat
+import io.github.koalaplot.core.util.drawPathCompat
+import io.github.koalaplot.core.util.drawRectCompat
 import io.github.koalaplot.core.util.lineTo
 import io.github.koalaplot.core.util.moveTo
 import io.github.koalaplot.core.xygraph.Point
@@ -377,7 +379,7 @@ public fun <X, Y> XYGraphScope<X, Y>.StairstepPlot(
                     data,
                     onNextPoint = { midPoint, p ->
                         with(lineStyle) {
-                            drawLine(
+                            drawLineCompat(
                                 brush,
                                 midPoint.offset,
                                 p.offset,
@@ -396,7 +398,7 @@ public fun <X, Y> XYGraphScope<X, Y>.StairstepPlot(
                     data,
                     onMidPoint = { lastPoint, p ->
                         with(levelLineStyle(p.point.y)) {
-                            drawLine(brush, lastPoint.offset, p.offset, strokeWidth.toPx(), cap, pathEffect, alpha)
+                            drawLineCompat(brush, lastPoint.offset, p.offset, strokeWidth.toPx(), cap, pathEffect, alpha)
                         }
                     },
                 )
@@ -449,7 +451,7 @@ internal fun <X, Y> XYGraphScope<X, Y>.GeneralLinePlot(
 
                 if (areaBaseline != null && areaStyle != null) {
                     val areaPath = generateArea(areaBaseline, data, mainLinePath, size, drawConnectorLine)
-                    drawPath(
+                    drawPathCompat(
                         areaPath,
                         brush = areaStyle.brush,
                         alpha = areaStyle.alpha,
@@ -460,11 +462,11 @@ internal fun <X, Y> XYGraphScope<X, Y>.GeneralLinePlot(
                 }
 
                 lineStyle?.let {
-                    drawPath(
+                    drawPathCompat(
                         mainLinePath,
                         brush = lineStyle.brush,
                         alpha = lineStyle.alpha,
-                        style = Stroke(lineStyle.strokeWidth.toPx(), pathEffect = lineStyle.pathEffect),
+                        style = Stroke(lineStyle.strokeWidth.toPx()),
                         colorFilter = lineStyle.colorFilter,
                         blendMode = lineStyle.blendMode,
                     )
@@ -488,7 +490,6 @@ private fun <X, Y> XYGraphScope<X, Y>.generateArea(
     size: Size,
     drawConnectorLine: LineDrawer<X, Y>,
 ): Path = Path().apply {
-    fillType = PathFillType.EvenOdd
     addPath(mainLinePath)
 
     when (areaBaseline) {
@@ -532,7 +533,7 @@ private fun DrawScope.fillRectangle(
     rightBottom: Offset,
     areaStyle: AreaStyle,
 ) {
-    drawRect(
+    drawRectCompat(
         brush = areaStyle.brush,
         topLeft = leftTop,
         size = (rightBottom - leftTop).run { Size(x, y) },

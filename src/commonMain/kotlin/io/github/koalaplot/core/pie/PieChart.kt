@@ -6,7 +6,6 @@ import com.tencent.kuikly.compose.animation.core.animateFloatAsState
 import com.tencent.kuikly.compose.animation.core.tween
 import com.tencent.kuikly.compose.foundation.BorderStroke
 import com.tencent.kuikly.compose.foundation.clickable
-import com.tencent.kuikly.compose.foundation.hoverable
 import com.tencent.kuikly.compose.foundation.interaction.MutableInteractionSource
 import com.tencent.kuikly.compose.foundation.interaction.collectIsHoveredAsState
 import com.tencent.kuikly.compose.foundation.layout.Box
@@ -33,17 +32,11 @@ import com.tencent.kuikly.compose.ui.draw.drawWithContent
 import com.tencent.kuikly.compose.ui.geometry.Offset
 import com.tencent.kuikly.compose.ui.geometry.Rect
 import com.tencent.kuikly.compose.ui.geometry.Size
-import com.tencent.kuikly.compose.ui.graphics.BlendMode
 import com.tencent.kuikly.compose.ui.graphics.Color
 import com.tencent.kuikly.compose.ui.graphics.Outline
-import com.tencent.kuikly.compose.ui.graphics.Paint
-import com.tencent.kuikly.compose.ui.graphics.PaintingStyle
 import com.tencent.kuikly.compose.ui.graphics.Path
-import com.tencent.kuikly.compose.ui.graphics.PathOperation
 import com.tencent.kuikly.compose.ui.graphics.Shape
 import com.tencent.kuikly.compose.ui.graphics.drawscope.Stroke
-import com.tencent.kuikly.compose.ui.graphics.drawscope.drawIntoCanvas
-import com.tencent.kuikly.compose.ui.graphics.withSaveLayer
 import com.tencent.kuikly.compose.ui.layout.Layout
 import com.tencent.kuikly.compose.ui.layout.SubcomposeLayout
 import com.tencent.kuikly.compose.ui.platform.LocalDensity
@@ -60,6 +53,7 @@ import io.github.koalaplot.core.util.DegreesFullCircle
 import io.github.koalaplot.core.util.ExperimentalKoalaPlotApi
 import io.github.koalaplot.core.util.circumscribedSquareSize
 import io.github.koalaplot.core.util.deg
+import io.github.koalaplot.core.util.drawPathCompat
 import io.github.koalaplot.core.util.generateHueColorPalette
 import io.github.koalaplot.core.util.lineTo
 import io.github.koalaplot.core.util.moveTo
@@ -636,45 +630,15 @@ public fun PieSliceScope.DefaultSlice(
         modifier = modifier
             .fillMaxSize()
             .drawWithContent {
-                drawIntoCanvas {
-                    val path = (shape.createOutline(size, layoutDirection, this) as Outline.Generic).path
+                val path = (shape.createOutline(size, layoutDirection, this) as Outline.Generic).path
+                drawPathCompat(path, color)
 
-                    // draw slice
-                    it.drawPath(
-                        path,
-                        Paint().apply {
-                            isAntiAlias = antiAlias
-                            this.color = color
-                        },
+                if (border != null) {
+                    drawPathCompat(
+                        path = path,
+                        brush = border.brush,
+                        style = Stroke(width = border.width.toPx()),
                     )
-
-                    if (border != null) {
-                        it.withSaveLayer(Rect(Offset.Zero, size), Paint().apply { isAntiAlias = antiAlias }) {
-                            val clip = Path().apply {
-                                addRect(Rect(Offset.Zero, size))
-                                op(this, path, PathOperation.Difference)
-                            }
-
-                            it.drawPath(
-                                path,
-                                Paint().apply {
-                                    isAntiAlias = antiAlias
-                                    strokeWidth = border.width.toPx()
-                                    style = PaintingStyle.Stroke
-                                    border.brush.applyTo(size, this, 1f)
-                                },
-                            )
-
-                            // Remove part of border drawn outside of the slice bounds
-                            it.drawPath(
-                                clip,
-                                Paint().apply {
-                                    isAntiAlias = antiAlias
-                                    blendMode = BlendMode.Clear
-                                },
-                            )
-                        }
-                    }
                 }
                 drawContent()
             }.clip(shape)
@@ -688,7 +652,7 @@ public fun PieSliceScope.DefaultSlice(
                 } else {
                     Modifier
                 },
-            ).hoverable(interactionSource),
+            ),
     ) {}
 }
 
@@ -809,7 +773,7 @@ public fun LabelConnectorScope.BezierLabelConnector(
 
     Box(
         modifier = modifier.fillMaxSize().drawBehind {
-            drawPath(
+            drawPathCompat(
                 path = path,
                 color = connectorColor,
                 style = connectorStroke,
@@ -836,7 +800,7 @@ public fun LabelConnectorScope.StraightLineConnector(
     }
     Box(
         modifier = modifier.fillMaxSize().drawBehind {
-            drawPath(path = path, color = connectorColor, style = connectorStroke)
+            drawPathCompat(path = path, color = connectorColor, style = connectorStroke)
         },
     ) {}
 }

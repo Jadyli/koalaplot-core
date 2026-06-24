@@ -12,15 +12,15 @@ import com.tencent.kuikly.compose.ui.geometry.Rect
 import com.tencent.kuikly.compose.ui.geometry.Size
 import com.tencent.kuikly.compose.ui.graphics.Color
 import com.tencent.kuikly.compose.ui.graphics.Outline
-import com.tencent.kuikly.compose.ui.graphics.Paint
 import com.tencent.kuikly.compose.ui.graphics.Path
 import com.tencent.kuikly.compose.ui.graphics.Shape
-import com.tencent.kuikly.compose.ui.graphics.drawscope.drawIntoCanvas
 import com.tencent.kuikly.compose.ui.semantics.Role
 import com.tencent.kuikly.compose.ui.unit.Density
 import com.tencent.kuikly.compose.ui.unit.LayoutDirection
 import io.github.koalaplot.core.util.ExperimentalKoalaPlotApi
 import io.github.koalaplot.core.util.deg
+import io.github.koalaplot.core.util.drawPathCompat
+import io.github.koalaplot.core.util.minus
 import io.github.koalaplot.core.util.min
 import io.github.koalaplot.core.util.moveTo
 import io.github.koalaplot.core.util.polarToCartesian
@@ -76,18 +76,8 @@ public fun PieSliceScope.BiConvexSlice(
         modifier = modifier
             .fillMaxSize()
             .drawWithContent {
-                drawIntoCanvas {
-                    val path = (shape.createOutline(size, layoutDirection, this) as Outline.Generic).path
-
-                    // draw slice
-                    it.drawPath(
-                        path,
-                        Paint().apply {
-                            isAntiAlias = antiAlias
-                            this.color = color
-                        },
-                    )
-                }
+                val path = (shape.createOutline(size, layoutDirection, this) as Outline.Generic).path
+                drawPathCompat(path, color)
                 drawContent()
             }.clip(shape)
             .then(
@@ -145,18 +135,8 @@ public fun PieSliceScope.ConcaveConvexSlice(
         modifier = modifier
             .fillMaxSize()
             .drawWithContent {
-                drawIntoCanvas {
-                    val path = (shape.createOutline(size, layoutDirection, this) as Outline.Generic).path
-
-                    // draw slice
-                    it.drawPath(
-                        path,
-                        Paint().apply {
-                            isAntiAlias = antiAlias
-                            this.color = color
-                        },
-                    )
-                }
+                val path = (shape.createOutline(size, layoutDirection, this) as Outline.Generic).path
+                drawPathCompat(path, color)
                 drawContent()
             }.clip(shape)
             .then(

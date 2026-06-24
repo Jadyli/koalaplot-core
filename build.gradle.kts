@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.android.library)
     alias(libs.plugins.dokka)
     alias(libs.plugins.detekt)
     alias(libs.plugins.ktlint.gradle)
@@ -13,13 +13,21 @@ plugins {
 }
 
 repositories {
-    google()
-    mavenCentral()
+    maven {
+        name = "aliyun"
+        setUrl("https://packages.aliyun.com/66b7f208953179b1ec5f5db8/maven/2486646-snapshot-3qr5na")
+        credentials {
+            username = "66b7e3a18043c5959c0c01e2"
+            password = "no2udBiPX]2("
+        }
+    }
     maven("https://maven.aliyun.com/repository/public")
     maven("https://maven.aliyun.com/repository/central")
     maven("https://maven.aliyun.com/repository/google")
     maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
     maven("https://mirrors.tencent.com/nexus/repository/gradle-plugins/")
+    google()
+    mavenCentral()
 }
 
 group = "io.github.koalaplot"
@@ -28,10 +36,15 @@ version = "0.12.0-dev1-kuikly-2.0.21-SNAPSHOT"
 kotlin {
     explicitApi()
 
-    androidLibrary {
-        namespace = "io.github.koalaplot"
-        compileSdk = 36
-        minSdk = 24
+    androidTarget {
+        publishLibraryVariants("release")
+        compilations.configureEach {
+            compileTaskProvider.configure {
+                compilerOptions {
+                    jvmTarget.set(JvmTarget.JVM_11)
+                }
+            }
+        }
     }
 
     iosArm64()
@@ -95,6 +108,24 @@ kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
+    }
+}
+
+android {
+    namespace = "io.github.koalaplot"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 24
+    }
+
+    publishing {
+        singleVariant("release")
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
 }
 

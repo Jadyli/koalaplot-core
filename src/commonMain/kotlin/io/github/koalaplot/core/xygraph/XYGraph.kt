@@ -31,6 +31,7 @@ import io.github.koalaplot.core.gestures.GestureConfig
 import io.github.koalaplot.core.style.LineStyle
 import io.github.koalaplot.core.util.Deg2Rad
 import io.github.koalaplot.core.util.Vector
+import io.github.koalaplot.core.util.drawLineCompat
 import io.github.koalaplot.core.util.length
 import io.github.koalaplot.core.util.lineDistance
 import io.github.koalaplot.core.util.onGestureInput
@@ -703,7 +704,7 @@ private fun DrawScope.drawGridLine(
 ) {
     if (gridLineStyle != null) {
         with(gridLineStyle) {
-            drawLine(
+            drawLineCompat(
                 start = start,
                 end = end,
                 brush = brush,

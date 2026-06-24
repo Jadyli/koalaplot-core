@@ -3,7 +3,6 @@ package io.github.koalaplot.core.style
 import com.tencent.kuikly.compose.ui.graphics.BlendMode
 import com.tencent.kuikly.compose.ui.graphics.Brush
 import com.tencent.kuikly.compose.ui.graphics.ColorFilter
-import com.tencent.kuikly.compose.ui.graphics.drawscope.DrawScope
 
 /**
  * Provides styling for areas.
@@ -18,5 +17,5 @@ public data class AreaStyle(
     val brush: Brush,
     val alpha: Float = 1.0f, // @FloatRange(from = 0.0, to = 1.0)
     val colorFilter: ColorFilter? = null,
-    val blendMode: BlendMode = DrawScope.DefaultBlendMode,
+    val blendMode: BlendMode = BlendMode.SrcOver,
 )

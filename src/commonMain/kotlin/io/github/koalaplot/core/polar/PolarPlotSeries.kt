@@ -20,6 +20,7 @@ import io.github.koalaplot.core.style.AreaStyle
 import io.github.koalaplot.core.style.KoalaPlotTheme
 import io.github.koalaplot.core.style.LineStyle
 import io.github.koalaplot.core.util.ExperimentalKoalaPlotApi
+import io.github.koalaplot.core.util.drawPathCompat
 
 /**
  * Plots a series on a [PolarGraph].
@@ -85,7 +86,7 @@ public fun <T> PolarGraphScope<T>.PolarPlotSeries(
                 close()
             }
             if (areaStyle != null) {
-                drawPath(
+                drawPathCompat(
                     area,
                     areaStyle.brush,
                     areaStyle.alpha,
@@ -94,11 +95,11 @@ public fun <T> PolarGraphScope<T>.PolarPlotSeries(
                 )
             }
             if (lineStyle != null) {
-                drawPath(
+                drawPathCompat(
                     area,
                     lineStyle.brush,
                     lineStyle.alpha,
-                    style = Stroke(lineStyle.strokeWidth.toPx(), pathEffect = lineStyle.pathEffect),
+                    style = Stroke(lineStyle.strokeWidth.toPx()),
                     colorFilter = lineStyle.colorFilter,
                     blendMode = lineStyle.blendMode,
                 )

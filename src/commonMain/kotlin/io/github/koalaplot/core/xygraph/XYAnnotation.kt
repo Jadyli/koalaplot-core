@@ -11,6 +11,7 @@ import com.tencent.kuikly.compose.ui.layout.Layout
 import com.tencent.kuikly.compose.ui.layout.Measurable
 import com.tencent.kuikly.compose.ui.unit.Constraints
 import io.github.koalaplot.core.style.LineStyle
+import io.github.koalaplot.core.util.drawLineCompat
 
 /**
  * Places a [Composable] as an annotation on an [XYGraph] with the [Composable]'s
@@ -62,7 +63,7 @@ public fun <X, Y> XYGraphScope<X, Y>.VerticalLineAnnotation(
     Canvas(modifier = modifier.fillMaxSize()) {
         val x = xAxisModel.computeOffset(location) * size.width
 
-        drawLine(
+        drawLineCompat(
             brush = lineStyle.brush,
             start = Offset(x, 0f),
             end = Offset(x, size.height),
@@ -87,7 +88,7 @@ public fun <X, Y> XYGraphScope<X, Y>.HorizontalLineAnnotation(
     Canvas(modifier = modifier.fillMaxSize()) {
         val y = yAxisModel.computeOffset(location) * size.height
 
-        drawLine(
+        drawLineCompat(
             brush = lineStyle.brush,
             start = Offset(0f, size.height - y),
             end = Offset(size.width, size.height - y),

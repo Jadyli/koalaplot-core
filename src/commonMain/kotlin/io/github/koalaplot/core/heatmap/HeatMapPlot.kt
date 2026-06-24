@@ -16,6 +16,7 @@ import com.tencent.kuikly.compose.ui.graphics.Color
 import com.tencent.kuikly.compose.ui.graphics.drawscope.DrawScope
 import io.github.koalaplot.core.animation.StartAnimationUseCase
 import io.github.koalaplot.core.style.KoalaPlotTheme
+import io.github.koalaplot.core.util.drawRectCompat
 import io.github.koalaplot.core.xygraph.Point
 import io.github.koalaplot.core.xygraph.XYGraphScope
 import kotlin.math.abs
@@ -79,7 +80,7 @@ public fun <X : Comparable<X>, Y : Comparable<Y>, Z> XYGraphScope<X, Y>.HeatMapP
         )
         val animationOffset = (1f - beta.value) / 2f
 
-        fun drawRect(
+        fun drawCell(
             xi: Int,
             yi: Int,
         ) {
@@ -90,7 +91,7 @@ public fun <X : Comparable<X>, Y : Comparable<Y>, Z> XYGraphScope<X, Y>.HeatMapP
             val cellLeft = left + (xi + animationOffset) * cellWidth
             val cellTop = bottom + (yi + 1 + animationOffset) * cellHeight
 
-            drawRect(
+            drawRectCompat(
                 color = cellColor,
                 topLeft = Offset(cellLeft, cellTop),
                 size = cellSize,
@@ -100,7 +101,7 @@ public fun <X : Comparable<X>, Y : Comparable<Y>, Z> XYGraphScope<X, Y>.HeatMapP
 
         for (xi in 0 until xBins) {
             for (yi in 0 until yBins) {
-                drawRect(xi, yi)
+                drawCell(xi, yi)
             }
         }
     }

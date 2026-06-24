@@ -17,6 +17,7 @@ import com.tencent.kuikly.compose.ui.unit.Dp
 import com.tencent.kuikly.compose.ui.unit.dp
 import com.tencent.kuikly.compose.ui.unit.max
 import io.github.koalaplot.core.style.KoalaPlotTheme
+import io.github.koalaplot.core.util.drawLineCompat
 
 /**
  * Specifies the position of axis ticks.
@@ -162,7 +163,7 @@ internal class AxisDelegate<T> private constructor(
             }
         }) {
             // Axis line
-            drawLine(
+            drawLineCompat(
                 style.color,
                 Offset(0f, 0f),
                 Offset(0f, sizeInline),
@@ -174,7 +175,7 @@ internal class AxisDelegate<T> private constructor(
                 if (style.majorTickSize != 0.dp) {
                     axisState.majorTickOffsets.forEach { offset ->
                         val y = offset * sizeInline
-                        drawLine(
+                        drawLineCompat(
                             style.color,
                             Offset(0f, y),
                             Offset(style.majorTickSize.toPx(), y),
@@ -187,7 +188,7 @@ internal class AxisDelegate<T> private constructor(
                 if (style.minorTickSize != 0.dp) {
                     axisState.minorTickOffsets.forEach { offset ->
                         val y = offset * sizeInline
-                        drawLine(
+                        drawLineCompat(
                             style.color,
                             Offset(0f, y),
                             Offset(style.minorTickSize.toPx(), y),
